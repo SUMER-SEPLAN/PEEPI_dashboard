@@ -15,7 +15,15 @@ from dashboard_caderno_3.validacao import validar_pacote
 
 
 def test_preparacao_aptidao_preserva_zeros_e_cortes() -> None:
-    resultado = preparar_aptidao_d2_d3(carregar_configuracao())
+    configuracao = carregar_configuracao()
+    fontes = [
+        RAIZ_PROJETO / configuracao["aptidao_d2_d3"][nivel]["caminho"]
+        for nivel in ("municipios", "territorios")
+    ]
+    if not all(fonte.is_file() for fonte in fontes):
+        pytest.skip("Fontes internas da matriz C5 não estão disponíveis neste clone.")
+
+    resultado = preparar_aptidao_d2_d3(configuracao)
     arquivo = RAIZ_PROJETO / "site" / "dados" / "aptidao" / "aptidao_d2_d3.json"
     dados = json.loads(arquivo.read_text(encoding="utf-8"))
 

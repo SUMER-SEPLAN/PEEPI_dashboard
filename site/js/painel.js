@@ -1268,20 +1268,19 @@ function renderizarIvel() {
     ? "Vulnerabilidade elétrica média municipal"
     : `Vulnerabilidade elétrica ${registro.classificacao_ivel.toLocaleLowerCase("pt-BR")}`;
   const classeIvel = todos ? "" : normalizarBusca(registro.classificacao_ivel);
-  const situacaoFavoravel = ["baixa", "muito baixa"].includes(classeIvel);
+  const destaqueMuitoBaixa = classeIvel === "muito baixa";
   const sinalIvel = document.getElementById("ivel-sinal");
   const sinal = todos
-    ? { texto: "Referência estadual", classe: "neutro" }
-    : situacaoFavoravel
-      ? { texto: "Situação favorável", classe: "favoravel" }
-      : classeIvel === "media"
-        ? { texto: "Atenção intermediária", classe: "atencao" }
-        : { texto: "Maior vulnerabilidade", classe: "critico" };
+    ? { texto: "Média municipal", classe: "neutro" }
+    : {
+        texto: registro.classificacao_ivel,
+        classe: classeIvel.replaceAll(" ", "-"),
+      };
   sinalIvel.textContent = sinal.texto;
   sinalIvel.className = `sinal-ivel sinal-ivel--${sinal.classe}`;
   document.querySelector(".perfil-ivel").classList.toggle(
-    "perfil-ivel--favoravel",
-    situacaoFavoravel,
+    "perfil-ivel--muito-baixa",
+    destaqueMuitoBaixa,
   );
   document.getElementById("ivel-qualidade").textContent = numero(registro.qualidade_servico, 2);
   document.getElementById("ivel-renda").textContent = numero(registro.insuficiencia_renda, 2);
@@ -1395,7 +1394,7 @@ function renderizarIvel() {
     codigosDestacados: codigosMapa,
     codigosSelecionados: estado.comparacaoAtiva ? estado.municipiosComparacao : [],
     codigoFoco: codigoFocoMapa,
-    corDestaque: situacaoFavoravel ? "#15803d" : CORES.azulEscuro,
+    corDestaque: destaqueMuitoBaixa ? "#15803d" : CORES.azulEscuro,
     coresClasses: {
       "Muito baixa": "#fff7bc",
       Baixa: "#fec44f",

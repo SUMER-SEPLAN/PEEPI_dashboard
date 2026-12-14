@@ -1,8 +1,8 @@
-# Dashboard do Caderno 3
+# Dashboard PEEPI — Cadernos 3 e 5
 
 Projeto independente para publicação interativa de resultados dos Cadernos 3 e 5 do PEEPI.
 
-Dashboard publicado: <https://pedromenndess.github.io/dashboard_caderno_3/>
+Dashboard publicado: <https://sumer-seplan.github.io/PEEPI_dashboard/>
 
 As fontes são usadas somente para leitura em importações explícitas, seletivas e versionadas por SHA-256. Depois da preparação, o navegador consome apenas os arquivos publicáveis em `site/dados`.
 
