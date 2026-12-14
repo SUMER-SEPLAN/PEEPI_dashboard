@@ -1,3 +1,4 @@
+# Ambiente Python e ferramentas locais (não utilizados pelo dashboard web)
 .venv/
 .env
 __pycache__/
@@ -6,15 +7,21 @@ __pycache__/
 .ruff_cache/
 *.egg-info/
 
-# Cópias locais das fontes selecionadas
-dados/origem/
+# Rotinas Python, configurações internas e testes fora do escopo de publicação
+codigo/
+configuracao/
+testes/
+executar.py
+requirements.txt
+AGENTS.md
 
-# Bases de trabalho e controles internos; o navegador usa somente site/dados
+# Cópias locais de trabalho
+dados/origem/
 dados/preparados/
 dados/controle_importacao.json
 dados/controle_validacao.json
 
-# Arquivos temporários
+# Arquivos temporários e sistema
 *.tmp
 ~$*
 .DS_Store
