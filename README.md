@@ -28,42 +28,13 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-## Preparação dos dados
-
-```powershell
-python executar.py preparar
-```
-
-Etapas isoladas:
-
-```powershell
-python executar.py importar
-python executar.py transformar
-python executar.py geografia
-python executar.py validar
-```
-
-## Validação
-
-```powershell
-python -m pytest
-python -m compileall -q codigo
-```
-
 ## Abrir o dashboard
 
 ```powershell
 .\.venv\Scripts\python.exe -m http.server 8765 --bind 127.0.0.1 --directory site
 ```
 
-Depois, acesse `http://127.0.0.1:8765` no navegador. O arquivo HTML não deve ser
-aberto diretamente por `file://`, pois o navegador pode bloquear a leitura dos dados.
-
-É possível abrir uma seleção específica pela URL, por exemplo:
-
-```text
-http://127.0.0.1:8765/?aba=ivel&municipio=sao%20raimundo%20nonato&ano=2025
-```
+Depois, acesse `http://127.0.0.1:8765` no navegador. 
 
 ## Publicação no GitHub Pages
 
