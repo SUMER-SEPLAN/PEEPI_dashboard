@@ -1,10 +1,8 @@
-# Dashboard PEEPI — Cadernos 3 e 5
+# Dashboard PEEPI — Caderno 3
 
-Projeto independente para publicação interativa de resultados dos Cadernos 3 e 5 do PEEPI.
+Esse projeto é referente ao dashboard do Caderno 3 do PEEPI (Componente Social).
 
 Dashboard publicado: <https://sumer-seplan.github.io/PEEPI_dashboard/>
-
-As fontes são usadas somente para leitura em importações explícitas, seletivas e versionadas por SHA-256. Depois da preparação, o navegador consome apenas os arquivos publicáveis em `site/dados`.
 
 ## Organização
 
@@ -21,10 +19,6 @@ dashboard_caderno_3/
 ├── executar.py      comando principal
 └── requirements.txt dependências Python
 ```
-
-O pipeline não importa nem executa scripts do Caderno 3 e nunca grava na pasta de origem.
-
-A versão e a data da importação ficam registradas em `dados/controle_importacao.json`, sem criar uma nova camada de pastas.
 
 ## Preparação do ambiente
 
@@ -58,8 +52,6 @@ python -m compileall -q codigo
 
 ## Abrir o dashboard
 
-O painel usa arquivos JSON locais e deve ser aberto por um servidor HTTP local:
-
 ```powershell
 .\.venv\Scripts\python.exe -m http.server 8765 --bind 127.0.0.1 --directory site
 ```
@@ -72,8 +64,6 @@ aberto diretamente por `file://`, pois o navegador pode bloquear a leitura dos d
 ```text
 http://127.0.0.1:8765/?aba=ivel&municipio=sao%20raimundo%20nonato&ano=2025
 ```
-
-A busca municipal ignora diferenças de acentuação e de letras maiúsculas e minúsculas.
 
 ## Publicação no GitHub Pages
 
