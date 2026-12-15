@@ -394,9 +394,10 @@ function ativarAba(nome) {
 
 function atualizarVisibilidadeFiltros() {
   const visaoGeral = estado.aba === "geral";
+  const visaoQualidade = estado.aba === "qualidade";
   const visaoIvel = estado.aba === "ivel";
   const visaoAptidao = estado.aba === "aptidao";
-  document.getElementById("campo-ano").hidden = visaoAptidao;
+  document.getElementById("campo-ano").hidden = visaoAptidao || visaoQualidade;
   document.getElementById("campo-municipio").hidden = visaoGeral || visaoAptidao;
   document.getElementById("campo-territorio").hidden = !visaoIvel;
   const filtros = document.querySelector(".filtros");
@@ -687,7 +688,8 @@ function atualizarResumoSelecao() {
         ? estado.territorioSelecionado
         : "Todos os municípios"
     ));
-  document.getElementById("resumo-selecao").textContent = `${recorte} · ${estado.ano}`;
+  const periodoResumo = estado.aba === "qualidade" ? "2023–2025" : estado.ano;
+  document.getElementById("resumo-selecao").textContent = `${recorte} · ${periodoResumo}`;
 }
 
 function numero(valor, casas = 0) {
