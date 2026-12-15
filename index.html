@@ -280,7 +280,10 @@
             <article class="bloco-grafico bloco-grafico--mapa">
               <div class="bloco-grafico__titulo">
                 <h3>Indicador de qualidade do serviço elétrico por município</h3>
-                <span>Selecione um município</span>
+                <div class="mapa-ivel__acoes">
+                  <span id="qualidade-mapa-instrucao">Selecione um município</span>
+                  <button id="limpar-foco-qualidade" class="botao-mapa-completo" type="button" hidden>Ver todos os municípios</button>
+                </div>
               </div>
               <div id="mapa-qualidade" class="grafico grafico--mapa"></div>
             </article>
@@ -384,7 +387,10 @@
             <article class="bloco-grafico bloco-grafico--mapa">
               <div class="bloco-grafico__titulo">
                 <h3 id="tarifa-mapa-titulo">Cobertura estimada da Tarifa Social</h3>
-                <span>Selecione um município</span>
+                <div class="mapa-ivel__acoes">
+                  <span id="tarifa-mapa-instrucao">Selecione um município</span>
+                  <button id="limpar-foco-tarifa" class="botao-mapa-completo" type="button" hidden>Ver todos os municípios</button>
+                </div>
               </div>
               <div id="mapa-tarifa" class="grafico grafico--mapa"></div>
             </article>

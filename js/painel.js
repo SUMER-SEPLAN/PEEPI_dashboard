@@ -362,6 +362,18 @@ function configurarEventos() {
     atualizarCampoTerritorio();
     selecionarMunicipio(null);
   });
+
+  document.getElementById("limpar-foco-qualidade").addEventListener("click", () => {
+    estado.territorioSelecionado = null;
+    atualizarCampoTerritorio();
+    selecionarMunicipio(null);
+  });
+
+  document.getElementById("limpar-foco-tarifa").addEventListener("click", () => {
+    estado.territorioSelecionado = null;
+    atualizarCampoTerritorio();
+    selecionarMunicipio(null);
+  });
 }
 
 function ativarAba(nome) {
@@ -568,7 +580,7 @@ function atualizarCampoTerritorio() {
 }
 
 function selecionarMunicipio(codigo) {
-  if (estado.aba === "ivel" && !estado.comparacaoAtiva
+  if (((estado.aba === "ivel" && !estado.comparacaoAtiva) || estado.aba === "qualidade" || estado.aba === "tarifa")
     && codigo && codigo === estado.codigoMunicipio) {
     codigo = null;
   }
@@ -1665,6 +1677,11 @@ function renderizarQualidade() {
     : registro.classificacao_continuidade_referencia;
   animarValor("qualidade-posicao", posicao, (v) => `${Math.round(v)}ª`);
 
+  document.getElementById("qualidade-mapa-instrucao").textContent = !todos
+    ? `${registro.municipio} selecionado · clique em outro município para trocar`
+    : "Selecione um município";
+  document.getElementById("limpar-foco-qualidade").hidden = todos;
+
   criarMapaCoropletico({
     id: "mapa-qualidade",
     registros: registrosReferencia,
@@ -1771,6 +1788,11 @@ function renderizarTarifa() {
   document.getElementById("tarifa-ranking-subtitulo").textContent = `${
     coberturaAtiva ? "Cobertura" : "Dependência"
   } · ${ano}`;
+
+  document.getElementById("tarifa-mapa-instrucao").textContent = !todos
+    ? `${rotuloMunicipio} selecionado · clique em outro município para trocar`
+    : "Selecione um município";
+  document.getElementById("limpar-foco-tarifa").hidden = todos;
 
   criarMapaCoropletico({
     id: "mapa-tarifa",
