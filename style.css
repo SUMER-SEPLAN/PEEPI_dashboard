@@ -72,7 +72,7 @@ a {
   justify-content: space-between;
   gap: 16px;
   padding-left: 20px;
-  padding-right: max(20px, calc(50% - 560px));
+  padding-right: 20px;
 }
 
 .seplan-apps-bar__voltar {
@@ -163,7 +163,8 @@ a {
   }
 
   .seplan-apps-bar__content {
-    padding-left: 14px
+    padding-left: 14px;
+    padding-right: 14px;
   }
 
   .seplan-apps-bar__titulo span {
