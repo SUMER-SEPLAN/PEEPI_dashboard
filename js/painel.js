@@ -1678,7 +1678,7 @@ function renderizarQualidade() {
   animarValor("qualidade-posicao", posicao, (v) => `${Math.round(v)}ª`);
 
   document.getElementById("qualidade-mapa-instrucao").textContent = !todos
-    ? `${registro.municipio} selecionado · clique em outro município para trocar`
+    ? `${registro.municipio} selecionado`
     : "Selecione um município";
   document.getElementById("limpar-foco-qualidade").hidden = todos;
 
@@ -1790,7 +1790,7 @@ function renderizarTarifa() {
   } · ${ano}`;
 
   document.getElementById("tarifa-mapa-instrucao").textContent = !todos
-    ? `${rotuloMunicipio} selecionado · clique em outro município para trocar`
+    ? `${rotuloMunicipio} selecionado`
     : "Selecione um município";
   document.getElementById("limpar-foco-tarifa").hidden = todos;
 
@@ -1986,7 +1986,7 @@ function renderizarIvel() {
   const codigoFocoMapa = estado.comparacaoAtiva ? null : estado.codigoMunicipio;
   const codigosMapa = codigoFocoMapa ? new Set([codigoFocoMapa]) : codigosTerritorio;
   document.getElementById("ivel-mapa-instrucao").textContent = codigoFocoMapa
-    ? `${municipio.municipio} selecionado · clique em outro município para trocar`
+    ? `${municipio.municipio} selecionado`
     : estado.comparacaoAtiva
       ? `${estado.municipiosComparacao.length}/3 municípios selecionados · clique no mapa para incluir`
       : "Selecione um município";
